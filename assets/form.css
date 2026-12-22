@@ -1,0 +1,27 @@
+/* INSPIRE Contact Form: plain defaults that take the theme's font and colours.
+   Selectors are one class deep so a theme can restyle anything easily. */
+.icf__form { display: grid; gap: 1.25em; }
+.icf__field fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .4em; }
+.icf__label, .icf__field legend { display: block; margin-bottom: .35em; padding: 0; }
+.icf__optional { opacity: .7; font-size: .9em; }
+.icf__field input:not([type="checkbox"]):not([type="radio"]),
+.icf__field select,
+.icf__field textarea {
+	display: block; width: 100%; box-sizing: border-box; padding: .7em .8em;
+	border: 1px solid #767676; border-radius: 4px; background: transparent; color: inherit;
+	font: inherit; font-size: max(16px, 1em); /* under 16px makes iPhones zoom in */
+}
+.icf__field textarea { min-height: 8em; resize: vertical; }
+.icf__check { display: flex; gap: .6em; align-items: flex-start; }
+.icf__check input { flex: none; width: 1.15em; height: 1.15em; margin: .15em 0 0; }
+.icf__form :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.icf__error { display: block; margin-top: .35em; color: #b3261e; font-size: .9em; }
+.icf__error[hidden], .icf__message[hidden] { display: none; }
+.icf__field [aria-invalid="true"] { border-color: #b3261e !important; }
+.icf__message { margin: 0; padding: .9em 1em; border: 1px solid currentColor; border-radius: 4px; }
+.icf__message--error { color: #b3261e; }
+.icf__about { margin: 0; }
+.icf__button { justify-self: start; padding: .8em 1.6em; font: inherit; cursor: pointer; }
+.icf__button[disabled] { opacity: .5; cursor: default; }
+/* Honeypot: hidden from people, visible to bots. */
+.icf__extra { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }

@@ -1,0 +1,4 @@
+# Bundled third-party code the secure-build scan skips (one path per line).
+# Keep these up to date by hand: replace with the upstream release when it changes,
+# and check it with check_package.py before you do.
+lib/plugin-update-checker/

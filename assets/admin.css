@@ -1,0 +1,10 @@
+.icf-admin { max-width: 1000px; }
+.icf-rows { margin: 0; list-style: none; }
+.icf-row { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr auto auto; gap: 8px 14px; align-items: end; margin: 0 0 8px; padding: 14px; background: #fff; border: 1px solid #c3c4c7; }
+.icf-row label > span { display: block; margin-bottom: 4px; font-weight: 600; }
+.icf-row input[type="text"], .icf-row select, .icf-row textarea { width: 100%; max-width: none; }
+.icf-row__req { padding-bottom: 6px; white-space: nowrap; }
+.icf-row__buttons { display: flex; gap: 4px; }
+.icf-row__options { grid-column: 1 / -1; }
+.icf-row__options[hidden] { display: none; }
+@media (max-width: 960px) { .icf-row { grid-template-columns: 1fr; align-items: start; } }

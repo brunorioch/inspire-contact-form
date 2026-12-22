@@ -1,0 +1,7 @@
+# Development tooling: keep out of GitHub release zips and git archive
+/tools export-ignore
+/.githooks export-ignore
+/.secure-build-ignore export-ignore
+/.gitattributes export-ignore
+/release.sh export-ignore
+/.gitignore export-ignore
