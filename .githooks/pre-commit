@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# secure-build pre-commit hook. Installed by inspire-secure-build/scripts/install-hook.sh
+root="$(git rev-parse --show-toplevel)"
+
+if [ -x "$root/.githooks/pre-commit.local" ]; then
+  "$root/.githooks/pre-commit.local" "$@" || exit $?
+fi
+
+if [ "${SECURE_BUILD_SKIP:-0}" = 1 ]; then
+  echo "secure-build: skipped (SECURE_BUILD_SKIP=1)"
+  exit 0
+fi
+
+if [ ! -f "$root/tools/secure-build/audit.sh" ]; then
+  echo "secure-build: tools/secure-build/audit.sh missing, audit not run"
+  exit 0
+fi
+
+echo "secure-build: running security audit before commit..."
+AUDIT_QUIET=1 bash "$root/tools/secure-build/audit.sh" "$root"
+code=$?
+
+if [ "$code" -ge 2 ]; then
+  if [ "$(git config --get securebuild.mode)" = "warn" ]; then
+    echo "secure-build: HIGH findings above, but this repo is in warn-only mode. Commit allowed."
+    exit 0
+  fi
+  echo
+  echo "secure-build: commit blocked because of the HIGH findings above."
+  echo "  Fix them, or if you've reviewed them and must commit anyway:"
+  echo "  SECURE_BUILD_SKIP=1 git commit ..."
+  exit 1
+fi
+exit 0
