@@ -3,7 +3,7 @@
  * Plugin Name:       INSPIRE Contact Form
  * Plugin URI:        https://inspiredm.co.uk
  * Description:       One simple, secure contact form. Add, reorder and remove fields from a settings page, place it with a block or [inspire_contact_form]. Honeypot, timing check, rate limiting and optional Cloudflare Turnstile. Messages are emailed and kept for a limited time.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Tested up to:      7.2
  * Requires PHP:      7.4
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ICF_VERSION', '1.0.0' );
+define( 'ICF_VERSION', '1.0.1' );
 define( 'ICF_FILE', __FILE__ );
 define( 'ICF_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ICF_URL', plugin_dir_url( __FILE__ ) );

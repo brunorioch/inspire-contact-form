@@ -4,7 +4,7 @@ Tags: contact form, email, honeypot, turnstile
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 
 One simple, secure contact form, built from a settings page.
@@ -38,6 +38,12 @@ One simple, secure contact form, built from a settings page.
 Deleting the plugin also deletes its settings and every saved message.
 
 == Changelog ==
+
+= 1.0.1 =
+* Security: the "Reply by email" button and email links can no longer carry extra recipients or text hidden in a sender's address.
+* Auto-reply: name+anything@ addresses count as one mailbox for the once-a-day limit.
+* Finished rate-limit counters are all cleared each day, however many there are.
+* A message is no longer dropped if the database can't record its form code.
 
 = 1.0.0 =
 * First release.

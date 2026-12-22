@@ -51,17 +51,21 @@ function icf_count( $what, $window ) {
 /** Remove counters whose window has ended. */
 function icf_clear_old_counts() {
 	global $wpdb;
-	$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s LIMIT 5000", $wpdb->esc_like( 'icf_rl_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- counters aren't in the options cache.
-	foreach ( $names as $name ) {
-		if ( (int) explode( '_', $name )[2] < time() ) {
-			delete_option( $name );
-		}
-	}
+	// Names start with the time they end, so everything sorting before "now" is finished with.
+	$wpdb->query( $wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- counters aren't in the options cache.
+		"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s AND option_name < %s",
+		$wpdb->esc_like( 'icf_rl_' ) . '%',
+		'icf_rl_' . time()
+	) );
 }
 
-/** True the first time a token is used, false for a repeat (double click or replay). */
+/**
+ * True the first time a token is used, false for a repeat (double click or replay).
+ * A count of 0 means the database refused the counter: carry on, so a real message
+ * is never dropped while the visitor is told it was sent.
+ */
 function icf_claim_token( $token ) {
-	return 1 === icf_count( 'token|' . $token, 2 * DAY_IN_SECONDS );
+	return 1 >= icf_count( 'token|' . $token, 2 * DAY_IN_SECONDS );
 }
 
 /** Is an address inside a CIDR range? Works for IPv4 and IPv6. */

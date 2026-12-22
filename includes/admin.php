@@ -4,6 +4,14 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * A mailto: link to one address and nothing else. Addresses may legally contain
+ * ? and &, which would otherwise let a sender add a hidden BCC to your reply.
+ */
+function icf_mailto( $email ) {
+	return 'mailto:' . str_replace( '%40', '@', rawurlencode( $email ) );
+}
+
 /* ---------- Messages list ---------- */
 
 add_filter( 'manage_' . ICF_CPT . '_posts_columns', function () {
@@ -21,7 +29,7 @@ add_action( 'manage_' . ICF_CPT . '_posts_custom_column', function ( $column, $i
 	if ( 'icf_email' === $column ) {
 		$email = (string) get_post_meta( $id, '_icf_email', true );
 		if ( $email ) {
-			echo '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a>';
+			echo '<a href="' . esc_url( icf_mailto( $email ) ) . '">' . esc_html( $email ) . '</a>';
 		}
 	} elseif ( 'icf_message' === $column ) {
 		$longest = '';
@@ -81,7 +89,7 @@ function icf_message_box( $post ) {
 	echo '</tbody></table><p>';
 	$email = (string) get_post_meta( $post->ID, '_icf_email', true );
 	if ( $email ) {
-		echo '<a class="button button-primary" href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html__( 'Reply by email', 'inspire-contact-form' ) . '</a> ';
+		echo '<a class="button button-primary" href="' . esc_url( icf_mailto( $email ) ) . '">' . esc_html__( 'Reply by email', 'inspire-contact-form' ) . '</a> ';
 	}
 	echo '<a class="button" href="' . esc_url( get_delete_post_link( $post->ID ) ) . '">' . esc_html__( 'Move to bin', 'inspire-contact-form' ) . '</a></p>';
 	$goes = get_post_timestamp( $post ) + icf_settings()['retention'] * DAY_IN_SECONDS;

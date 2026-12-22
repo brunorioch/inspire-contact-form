@@ -224,7 +224,8 @@ function icf_send_autoreply( $values, $s ) {
 	if ( ! $s['autoreply'] || ! icf_turnstile_on() || ! is_email( $email ) || ! $owner ) {
 		return;
 	}
-	if ( icf_count( 'reply|' . strtolower( $email ), DAY_IN_SECONDS ) > 1 ) {
+	// name+anything@ is the same mailbox as name@, so count them together.
+	if ( icf_count( 'reply|' . preg_replace( '/\+[^@]*@/', '@', strtolower( $email ) ), DAY_IN_SECONDS ) > 1 ) {
 		return;
 	}
 	wp_mail( $email, icf_one_line( $s['autoreply_subject'] ), icf_plain( $s['autoreply_text'] ), array(
